@@ -6,15 +6,39 @@
     <meta name="theme-color" content="#05080f" />
     <link rel="icon" href="/ssjx-play/ridgebreak/crest.svg" type="image/svg+xml" />
     <link rel="preload" as="image" crossorigin href="/ssjx-play/ridgebreak/divide.webp" />
-    <link rel="preload" as="image" crossorigin href="/ssjx-play/ridgebreak/clouds.webp" />
     <link rel="preload" as="image" crossorigin href="/ssjx-play/ridgebreak/glacier.webp" />
     <link rel="preload" as="image" crossorigin href="/ssjx-play/ridgebreak/cliff.webp" />
     <title>Peakbreak</title>
-    <script type="module" crossorigin src="/ssjx-play/assets/index-Bg1jtzPJ.js"></script>
-    <link rel="stylesheet" crossorigin href="/ssjx-play/assets/index-Cq8thk4T.css">
+    <style>body{margin:0;background:#05080f;color:white}</style>
+    <script type="module">
+      // Keep both course revisions playable during the race-host rollout.
+      const host = 'https://peakbreak-multiplayer.vercel.app';
+      const next = 'ridgebreak-v8/peakbreak-0.1-replay11/66f323f8';
+      const cancel = new AbortController();
+      const timer = setTimeout(() => cancel.abort(), 4500);
+      async function get(path) {
+        const response = await fetch(host + path, { cache: 'no-store', signal: cancel.signal });
+        if (!response.ok) throw new Error('Race server unavailable');
+        return response.json();
+      }
+      let ready = false;
+      try {
+        const state = await get('/health');
+        if (state.shared === true && state.board === next) {
+          ready = (await get('/api/leaderboard')).board === next;
+        }
+      } catch { /* Keep the previous course available during outages. */ }
+      finally { clearTimeout(timer); }
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = ready ? '/ssjx-play/v8-index-CX7qgTxz.css' : '/ssjx-play/assets/index-Cq8thk4T.css';
+      document.head.append(css);
+      await import(ready ? '/ssjx-play/v8-index-CeKeHGEI.js' : '/ssjx-play/assets/index-Bg1jtzPJ.js');
+    </script>
   </head>
   <body>
     <div id="app"></div>
-    <div id="loading" role="status">LOADING THE MOUNTAIN…</div>
+    <div id="loading" role="status">LOADING THE MOUNTAINÃ¢â‚¬Â¦</div>
+
   </body>
 </html>
