@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mountain Studio · SSJX</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="/ssjx-play/assets/mountain-j39Ulwle.js"></script>
+  <link rel="modulepreload" crossorigin href="/ssjx-play/assets/sightline-CojCis6N.js">
+  <link rel="modulepreload" crossorigin href="/ssjx-play/assets/OrbitControls-Cmqakz02.js">
+  <link rel="stylesheet" crossorigin href="/ssjx-play/assets/mountain-DH7T5eTl.css">
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="#ff8756" d="M0 34 20 1l9 15 5-8 14 26H34L20 11 6 34Z"/><path fill="#60efcf" d="m12 34 8-13 8 13Z"/></svg> MOUNTAIN <i>STUDIO</i></h1>
+    <a id="menu" href="../">&larr; Main menu</a>
+    <select id="line" aria-label="Route"></select>
+    <div class="switch"><button id="original">Original</button><button id="draft" class="on">Draft</button></div>
+    <div class="spacer"></div>
+    <button id="open">Open</button><input id="file" type="file" accept=".json" hidden>
+    <button id="save">Export</button>
+    <button id="game" title="Load the full Ridgebreak scene at the selected position">In game ↗</button>
+    <button class="primary" id="ride">▶ &nbsp;Ride line</button>
+  </header>
+  <main>
+    <aside>
+      <nav><button data-tab="inspect" class="on">Analyze</button><button data-tab="edit">Sculpt</button><button data-tab="seeds">Generate</button></nav>
+      <div class="scroll">
+        <div class="brow" id="course">RIDGEBREAK / 7B</div>
+        <h2 id="route">North Col</h2>
+        <div class="sub" id="info">Loading mountain…</div>
+        <button id="mine" class="wide" hidden>Explore Lost Mine ↗</button>
+        <button id="hollow" class="wide" hidden>Explore Crystal Hollow ↗</button>
+        <section id="inspect">
+          <div class="row"><label>Rider<select id="pilot"></select></label><label>Entry · m/s<input id="speed" type="number" min="5" max="48" value="32"></label></div>
+          <div class="row rule"><h3>Line report</h3><span id="result"></span></div>
+          <div id="stats"></div>
+          <button id="quiet" class="wide"></button>
+          <div class="row rule"><h3>Playtest</h3><select id="count" aria-label="Test size"><option>7</option><option selected>35</option><option>105</option><option>210</option></select></div>
+          <button id="test" class="wide">Run rider tests</button>
+          <div id="batch"></div>
+          <h3 class="rule">Connections</h3><div id="links"></div>
+          <h3 class="rule">Terrain sightlines</h3><div id="sight"></div>
+        </section>
+        <section id="edit" hidden>
+          <p>Pick a tool, then click the snow. Select a numbered pin to adjust an existing feature.</p>
+          <div id="tools"></div>
+          <div class="row rule"><button id="undo">Undo</button><button id="redo">Redo</button><button id="remove">Delete</button></div>
+          <select id="features" class="wide" aria-label="Draft features"></select>
+          <div id="fields"></div>
+          <button id="reset" class="wide">Restore preset</button>
+        </section>
+        <section id="seeds" hidden>
+          <p>Generate 2.4 km descents with three forks. Seven riders test each candidate. Results favor clean exits, then shorter stretches of low steering.</p>
+          <div class="row"><label>First seed<input type="number" id="seed" min="1" max="99999999" value="27"></label><label>Candidates<select id="qty"><option>3</option><option>6</option><option>12</option></select></label></div>
+          <button class="wide" id="generate">Generate &amp; compare</button>
+          <div id="candidates"></div>
+          <p>Opening a candidate keeps your Ridgebreak draft. Export generated layouts to keep separate versions.</p>
+        </section>
+      </div>
+    </aside>
+    <article>
+      <div id="scene">
+        <div class="mapbar floating">
+          <div class="switch"><button data-mode="relief" class="on">3D</button><button data-mode="overhead">Top</button><button data-mode="speed">Speed</button><button data-mode="steering">Steering</button></div>
+          <button id="home">Fit view</button>
+          <button id="cutaway" hidden>Hide roofs</button>
+        </div>
+        <div class="location floating" id="location"></div>
+        <div id="legend" class="floating"></div>
+        <div id="hint" class="floating">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
+        <div id="notice" role="status" hidden></div>
+        <div id="loading"><div><b>BUILDING RIDGEBREAK</b><p>Sampling the snow and the original racing line</p><progress></progress></div></div>
+      </div>
+      <div id="timeline">
+        <div class="playbar">
+          <button id="play">▶ Replay</button><button id="back" title="Rewind five seconds">−5s</button>
+          <button id="cam">Chase</button><button id="stop" hidden>Exit</button>
+          <span id="time"></span><span class="spacer"></span>
+          <span id="readout"></span>
+        </div>
+        <canvas id="plot" aria-label="Elevation and speed over distance. Click to seek."></canvas>
+        <div class="key"><span>Elevation</span><span>Speed</span><span>Original speed</span><span>Low steering</span><small>Drag to seek · Double-click to focus</small></div>
+      </div>
+    </article>
+  </main>
+</body></html>
