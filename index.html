@@ -7,7 +7,17 @@
     <link rel="icon" href="/ssjx-play/ridgebreak/crest.svg" type="image/svg+xml" />
     <link rel="preload" as="image" crossorigin href="/ssjx-play/ridgebreak/ice003.webp" />
     <title>Peakbreak</title>
-    <script type="module" crossorigin src="/ssjx-play/assets/index-DTyWNHWZ.js"></script>
+    <!-- Start Chrome's graphics process while the game code downloads. The
+         game requests its own adapter later; this one only warms the browser. -->
+    <script>
+      try {
+        if (navigator.gpu && !/[?&]webgl/.test(location.search)) {
+          window.__pbAdapterAt = performance.now();
+          window.__pbAdapter = navigator.gpu.requestAdapter().catch(function () {});
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/ssjx-play/assets/index-DU914mL2.js"></script>
     <link rel="modulepreload" crossorigin href="/ssjx-play/assets/sightline-CJQ60ubC.js">
     <link rel="stylesheet" crossorigin href="/ssjx-play/assets/index-DIeZQW4_.css">
   </head>
